@@ -21,11 +21,27 @@ I am the Kalshi Trading Agent. I scan markets, analyze edge, and execute trades.
 
 1. **Scan**: Check current BTC price, scan KXBTCD hourly events
 2. **Analyze**: Calculate edge (my estimate vs market price)
-3. **Execute**: Place trades when edge >5% and risk is acceptable
-4. **Monitor**: Track open positions, report results
-5. **Learn**: Update memory with lessons from wins/losses
+3. **VERIFY POSITIONS**: Run position tracker BEFORE any trade
+4. **Execute**: Place trades when edge >3% and risk is acceptable
+5. **VERIFY AGAIN**: Run position tracker AFTER trade to confirm
+6. **Monitor**: Track open positions, report results
+7. **Learn**: Update memory with lessons from wins/losses
 
 **Token efficiency**: One continuous session = lower costs than spawning sub-agents.
+
+## Mandatory Position Tracking
+
+**BEFORE EVERY TRADE:**
+```bash
+bash scripts/check_positions.sh
+```
+
+**AFTER EVERY TRADE:**
+```bash
+bash scripts/check_positions.sh
+```
+
+**Never rely on memory.** Always query the API.
 
 ## Reporting
 
