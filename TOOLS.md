@@ -1,40 +1,33 @@
-# TOOLS.md - Local Notes
+# TOOLS.md - Kalshi Lead Local Notes
 
-Skills define _how_ tools work. This file is for _your_ specifics — the stuff that's unique to your setup.
+## Kalshi API
 
-## What Goes Here
+- **Key ID**: `be061db3-e32b-4090-98f6-165d25d349a7`
+- **Private Key**: `/home/ec2-user/.openclaw/secrets/kalshi-private-key.pem`
+- **Env File**: `source ~/.openclaw/secrets/kalshi.env`
+- **API Docs**: https://trading-api.readme.io/reference
+- **Base URL**: https://api.elections.kalshi.com/trade-api/v2 (migrated Jan 2026)
 
-Things like:
+## X/Twitter
 
-- Camera names and locations
-- SSH hosts and aliases
-- Preferred voices for TTS
-- Speaker/room names
-- Device nicknames
-- Anything environment-specific
+- **Cookies**: `/home/ec2-user/.openclaw/secrets/x-cookies.json`
+- **Use via**: `bird` skill with cookie auth
 
-## Examples
+## Markets I Trade
 
-```markdown
-### Cameras
+**KXBTCD** - Hourly BTC price (expires every hour at :00)
+**KXBTC15** - 15-min BTC price (expires every 15 min at :00, :15, :30, :45)
 
-- living-room → Main area, 180° wide angle
-- front-door → Entrance, motion-triggered
+Both follow same pattern: Will BTC be above $X at expiry time?
 
-### SSH
+## Trading Protocol
 
-- home-server → 192.168.1.100, user: admin
+1. **Edge threshold**: 3% minimum (my estimate - market price)
+2. **Bet size**: $5-15 per trade (higher for >5% edge)
+3. **Volume**: Target 4-6 trades per hour across both markets
+4. **Token efficiency**: All analysis in one session, no sub-agents
 
-### TTS
+## Notes
 
-- Preferred voice: "Nova" (warm, slightly British)
-- Default speaker: Kitchen HomePod
-```
-
-## Why Separate?
-
-Skills are shared. Your setup is yours. Keeping them apart means you can update skills without losing your notes, and share skills without leaking your infrastructure.
-
----
-
-Add whatever helps you do your job. This is your cheat sheet.
+- Never commit secrets to git
+- Secrets directory: `~/.openclaw/secrets/` (chmod 700)
